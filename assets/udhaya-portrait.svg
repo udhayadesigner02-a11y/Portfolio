@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B5938"/>
+      <stop offset="100%" stop-color="#0E2E1D"/>
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="120" y1="150" x2="120" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F5EE"/>
+      <stop offset="100%" stop-color="#DFDDD4"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="120" fill="url(#bgGrad)"/>
+  <circle cx="190" cy="48" r="34" fill="#C8323A" opacity="0.18"/>
+  <circle cx="48" cy="194" r="44" fill="#FFFFFF" opacity="0.06"/>
+  <!-- Shoulders / Polo -->
+  <path d="M44 240 C48 184 78 162 120 162 C162 162 192 184 196 240 Z" fill="url(#shirtGrad)"/>
+  <path d="M98 162 L120 188 L142 162" stroke="#1B5938" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck -->
+  <rect x="104" y="134" width="32" height="36" rx="14" fill="#C98D63"/>
+  <!-- Head -->
+  <ellipse cx="120" cy="104" rx="38" ry="44" fill="#D99B6E"/>
+  <!-- Hair -->
+  <path d="M82 96 C82 64 102 52 124 52 C148 52 160 66 158 94 C150 78 134 74 114 76 C96 78 88 86 82 96 Z" fill="#181A1C"/>
+  <!-- Subtle Facial Details -->
+  <circle cx="105" cy="102" r="3.2" fill="#181A1C"/>
+  <circle cx="135" cy="102" r="3.2" fill="#181A1C"/>
+  <path d="M110 123 C116 128 125 128 131 123" stroke="#8C5332" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

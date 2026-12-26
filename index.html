@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Udhaya Kumar — Interactive 3D Golf Portfolio</title>
+    <link rel="preconnect" href="https://rsms.me/" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Subtle editorial grain filter -->
+    <svg class="sr-only" aria-hidden="true" width="0" height="0">
+      <filter id="course-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </svg>
+
+    <!-- Minimal Header: Name + Resume Download Button Only (Secondary Font: Inter Display) -->
+    <header class="site-header">
+      <a href="#top" class="brand-name" id="nav-brand">Udhaya Kumar</a>
+      <a
+        href="assets/Udhaya_Kumar_Resume.pdf"
+        download="Udhaya_Kumar_Resume.pdf"
+        class="resume-download-btn"
+        id="nav-resume"
+      >
+        <span>Resume</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </header>
+
+    <!-- Fullscreen Confetti Canvas (Left & Right Cannons on Contact Finale) -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Scroll-Driven Horizontal Golf Journey (Hero -> Skills -> Projects -> Experience -> Contact) -->
+    <main id="top">
+      <section
+        id="journey-scroll-space"
+        class="journey-scroll-space"
+        aria-label="Interactive 3D Golf Portfolio"
+      >
+        <div class="stage-viewport" id="stage-viewport">
+          <!-- Moving Horizontal World Track -->
+          <div class="course-track" id="course-track">
+            <!-- Upper Canvas Stations -->
+            <div class="track-upper" id="track-upper">
+              <!-- STATION 0: HERO (LIGHT THEME, NO FLAG) -->
+              <section class="station station-hero" data-station="hero" id="station-hero">
+                <div class="hero-grid">
+                  <div class="hero-left">
+                    <h1 class="hero-headline" id="hero-headline">
+                      I design end-to-end digital experiences that balance user needs and business goals.
+                    </h1>
+                  </div>
+                  <div class="hero-meta">
+                    <p class="hero-role-text" id="hero-role-text">
+                      Senior Product Designer
+                    </p>
+                    <p class="hero-intro-copy" id="hero-intro-copy">
+                      I bring 6+ years of design experience to creating intuitive digital
+                      experiences. I combine UX and visual design with smooth motion, front-end
+                      thinking and AI solutions to turn ideas into smarter, more impactful
+                      interfaces.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- STATION 1: SKILLS (LIGHT THEME) -->
+              <section class="station station-group" data-station="skills" id="station-skills">
+                <div class="station-intro journey-card">
+                  <p class="station-kicker">HOLE 02 • FAIRWAY</p>
+                  <h2 class="station-title">Skills</h2>
+                  <p class="station-subtitle">Tools &amp; craft in the bag.</p>
+                </div>
+                <div class="cards-row" id="skills-cards"></div>
+              </section>
+
+              <!-- STATION 2: PROJECTS (DARK THEME) -->
+              <section class="station station-group" data-station="projects" id="station-projects">
+                <div class="station-intro journey-card">
+                  <p class="station-kicker">HOLE 03 • NIGHT APPROACH</p>
+                  <h2 class="station-title">Projects</h2>
+                  <p class="station-subtitle">Selected products &amp; interactive builds.</p>
+                </div>
+                <div class="cards-row" id="projects-cards"></div>
+              </section>
+
+              <!-- STATION 3: EXPERIENCE (DARK THEME) -->
+              <section class="station station-group" data-station="experience" id="station-experience">
+                <div class="station-intro journey-card">
+                  <p class="station-kicker">HOLE 04 • CHAMPIONSHIP</p>
+                  <h2 class="station-title">Experience</h2>
+                  <p class="station-subtitle">Roles &amp; teams along the course.</p>
+                </div>
+                <div class="cards-row" id="experience-cards"></div>
+              </section>
+
+              <!-- STATION 4: CONTACT US FINALE (RISES TO TOP-CENTER AFTER BALL POCKETS IN GOAL) -->
+              <section class="station station-contact" data-station="contact" id="station-contact">
+                <div class="contact-finale" id="contact-finale">
+                  <p class="contact-kicker" id="contact-kicker">HOLE 05 • CONTACT US</p>
+                  <p class="contact-preheading" id="contact-preheading">Let’s Connect</p>
+                  <h2 class="contact-heading" id="contact-heading">Build Something Great!</h2>
+
+                  <div class="contact-email-block">
+                    <div class="contact-email-label-row">
+                      <span class="contact-email-label">Email</span>
+                      <button
+                        type="button"
+                        class="copy-icon-btn"
+                        id="copy-email-btn"
+                        aria-label="Copy email address"
+                        title="Copy email address"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="15"
+                          height="15"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="9" y="9" width="12" height="12" rx="2.5" />
+                          <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" />
+                        </svg>
+                      </button>
+                    </div>
+                    <a
+                      href="mailto:udhayadesigner02@gmail.com"
+                      class="contact-email-address"
+                      id="contact-email"
+                    >
+                      udhayadesigner02@gmail.com
+                    </a>
+                    <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+                  </div>
+
+                  <nav class="social-links" id="contact-social-links" aria-label="Social links"></nav>
+                </div>
+              </section>
+            </div>
+
+            <!-- Lower Illustrated Golf Course Band -->
+            <div class="course-band" aria-hidden="true">
+              <div class="turf-layer">
+                <div class="turf-stripes"></div>
+                <div class="turf-grain"></div>
+
+                <!-- Tee Box Patch -->
+                <div class="tee-box-patch">
+                  <div class="tee-marker tee-marker-top"></div>
+                  <div class="tee-marker tee-marker-bottom"></div>
+                </div>
+
+                <!-- Red Golf Flags (Skills, Projects, Experience, Contact Us) -->
+                <div class="course-flags-layer" id="course-flags-layer"></div>
+
+                <!-- Sand Bunkers -->
+                <div class="bunker-patch bunker-1"></div>
+                <div class="bunker-patch bunker-2"></div>
+
+                <!-- Putting Green & Cup -->
+                <div class="putting-green" id="putting-green">
+                  <div class="hole-cup-wrap" id="hole-cup-wrap">
+                    <div class="cup-ripple" id="cup-ripple"></div>
+                    <div class="hole-cup">
+                      <div class="hole-cup-inner"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Cutaway Rail -->
+              <div class="course-rail">
+                <div class="course-rail-lip"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Close-Up 3D WebGL Layer (3D Golf Ball + 3D Golf Club Stick Only) -->
+          <canvas id="golf-3d-canvas" class="golf-3d-canvas" aria-hidden="true"></canvas>
+
+          <!-- Accessible Click Target Tracking the 3D Golf Ball -->
+          <button
+            type="button"
+            class="ball-hit-target"
+            id="golf-ball-btn"
+            aria-label="Strike 3D golf ball to advance to next section"
+            title="Click to advance along the course"
+          ></button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Project Details Popup: Heading, Subtext, Vertical Images, Project Link Button -->
+    <div class="modal-backdrop" id="project-modal" hidden>
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-topbar">
+          <div class="modal-status-row">
+            <span class="status-dot"></span>
+            <span id="modal-status">Live</span>
+          </div>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <h3 class="modal-title" id="modal-title">Project Title</h3>
+          <p class="modal-subtext" id="modal-subtext"></p>
+
+          <div class="modal-images-vertical" id="modal-images"></div>
+
+          <div class="modal-links">
+            <a
+              href="#"
+              class="primary-pill-btn"
+              id="modal-project-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit Project ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/three.min.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
