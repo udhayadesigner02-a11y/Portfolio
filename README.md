@@ -4,7 +4,7 @@ An interactive, scroll-driven 3D golf portfolio built with HTML5, CSS3, Vanilla 
 
 ## Features
 - **Close-Up 3D Golf Strike & Journey**: Three.js dimpled 3D golf ball on wooden tee + close-up 3D golf club stick that swings to strike first, then launches the ball across the course.
-- **Typography**: `Nohemi` (primary display headings, bundled in `assets/fonts/`) and `Inter Display` (secondary UI, header, body text, and buttons).
+- **Typography**: `SF Pro Display` (primary display headings via the native system font stack, falling back to `Inter Display` on non-Apple devices) and `Inter Display` (secondary UI, header, body text, and buttons).
 - **Content Sections**:
   - **Hero**: Senior Product Designer intro & headline (`Light` theme)
   - **Skills** (`HOLE 02 • FAIRWAY`): 4 pastel gradient cards — Research, Interaction, Systems & Teams, AI Design (`Light` theme, 20px padding)

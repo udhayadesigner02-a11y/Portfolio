@@ -1,48 +1,8 @@
 /* =========================================================
-   TYPOGRAPHY: NOHEMI (PRIMARY) + INTER DISPLAY (SECONDARY)
+   TYPOGRAPHY: SF PRO DISPLAY (PRIMARY) + INTER DISPLAY (SECONDARY)
    ========================================================= */
-@font-face {
-  font-family: "Nohemi";
-  src: url("assets/fonts/Nohemi-Regular-BF6438cc58b98fc.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Nohemi";
-  src: url("assets/fonts/Nohemi-Medium-BF6438cc581a509.otf") format("opentype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Nohemi";
-  src: url("assets/fonts/Nohemi-Bold-BF6438cc587b5b5.ttf") format("truetype");
-  font-weight: 600 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Nohemi";
-  src: url("assets/fonts/Nohemi-ExtraBold-BF6438cc58a4c3c.otf") format("opentype");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Nohemi";
-  src: url("assets/fonts/Nohemi-Black-BF6438cc5874bd2.otf") format("opentype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  --font-primary: "Nohemi", "Inter Display", "Inter", sans-serif;
+  --font-primary: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter Display", "InterVariable", "Inter", sans-serif;
   --font-secondary: "Inter Display", "InterVariable", "Inter", sans-serif;
 
   /* Light Theme (Default: Hero, Skills, Contact Us) */
