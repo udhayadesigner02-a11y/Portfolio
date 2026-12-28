@@ -34,6 +34,9 @@
   let contactStartX = 4400;
   let cardEntries = [];
   let stationTargets = {};
+  const mobileLayout = window.matchMedia("(max-width: 820px)");
+  let mobileStops = [];
+  let mobileSnapLayer = null;
 
   let targetScroll = 0;
   let currentScroll = 0;
@@ -483,10 +486,66 @@
       };
     });
 
+    updateMobileSnapStops();
     courseTrack.style.transform = prevTransform;
     resizeThreeScene();
     resizeConfettiCanvas();
     updateScrollTarget();
+  }
+
+  // Mobile only: native vertical scroll snap maps each card center to a scroll position.
+  // Keep the markers outside the transformed sticky track so the document can snap to them.
+  function updateMobileSnapStops() {
+    if (!mobileLayout.matches) {
+      document.documentElement.classList.remove("mobile-card-snap");
+      if (mobileSnapLayer) mobileSnapLayer.remove();
+      mobileSnapLayer = null;
+      mobileStops = [];
+      return;
+    }
+
+    const centerStop = (entry) => STRIKE_SCROLL_PX + clampPan(entry.center - window.innerWidth / 2);
+    mobileStops = [0, ...cardEntries.map(centerStop), STRIKE_SCROLL_PX + maxPan]
+      .sort((a, b) => a - b)
+      .filter((value, index, list) => index === 0 || value - list[index - 1] > 2);
+
+    if (!mobileSnapLayer) {
+      mobileSnapLayer = document.createElement("div");
+      mobileSnapLayer.className = "mobile-snap-layer";
+      mobileSnapLayer.setAttribute("aria-hidden", "true");
+      scrollSpace.appendChild(mobileSnapLayer);
+    }
+    while (mobileSnapLayer.children.length > mobileStops.length) {
+      mobileSnapLayer.lastElementChild.remove();
+    }
+    mobileStops.forEach((stop, index) => {
+      let marker = mobileSnapLayer.children[index];
+      if (!marker) {
+        marker = document.createElement("div");
+        marker.className = "mobile-snap-stop";
+        mobileSnapLayer.appendChild(marker);
+      }
+      marker.style.top = `${stop}px`;
+    });
+    document.documentElement.classList.add("mobile-card-snap");
+
+    // Also use the centered heading stops for the existing section navigation.
+    cardEntries.forEach((entry) => {
+      if (entry.el.classList.contains("station-intro")) {
+        const section = entry.el.closest("[data-station]");
+        if (section) stationTargets[section.dataset.station] = centerStop(entry);
+      }
+    });
+  }
+
+  function stepMobileCard(direction) {
+    if (!mobileLayout.matches || !mobileStops.length) return false;
+    const position = window.scrollY || window.pageYOffset;
+    const next = direction > 0
+      ? mobileStops.find(stop => stop > position + 8)
+      : [...mobileStops].reverse().find(stop => stop < position - 8);
+    if (next !== undefined) jumpTo(next);
+    return true;
   }
 
   function clampPan(val) {
@@ -742,8 +801,9 @@
     // Sequential Rise Card Animation One by One (After ball centers in, NOT at starting point)
     const revealOffset = Math.min(window.innerWidth * 0.2, 260);
     cardEntries.forEach((entry) => {
-      const revealed = ballWorldCenterX >= entry.left - revealOffset;
-      const active = Math.abs(ballWorldCenterX - entry.center) < entry.width * 0.62;
+      const revealCenter = mobileLayout.matches ? currentPan + laneX : ballWorldCenterX;
+      const revealed = revealCenter >= entry.left - revealOffset;
+      const active = Math.abs(revealCenter - entry.center) < entry.width * 0.62;
 
       if (revealed && !entry.el.classList.contains("is-revealed")) {
         entry.el.style.transitionDelay = `${entry.stagger * 85}ms`;
@@ -767,6 +827,7 @@
   }
 
   golfBallBtn.addEventListener("click", () => {
+    if (stepMobileCard(1)) return;
     const sy = window.scrollY || window.pageYOffset;
     if (sy < stationTargets.skills - 60) {
       jumpTo(stationTargets.skills);
@@ -792,8 +853,10 @@
       return;
     }
     if (e.key === "ArrowRight") {
+      if (stepMobileCard(1)) { e.preventDefault(); return; }
       window.scrollBy({ top: 420, behavior: "smooth" });
     } else if (e.key === "ArrowLeft") {
+      if (stepMobileCard(-1)) { e.preventDefault(); return; }
       window.scrollBy({ top: -420, behavior: "smooth" });
     }
   });
