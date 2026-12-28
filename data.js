@@ -190,7 +190,7 @@ window.PORTFOLIO_DATA = {
       period: "2023 - Present",
       summary:
         "Leading end-to-end product design, AI-first UX workflows, and scalable design systems across web platforms.",
-      highlights: ["Product strategy", "Design Systems", "AI-first UX"]
+      highlights: ["Usability testing", "Interactive design", "Project leadership", "Dev & QA support", "AI prompting"]
     },
     {
       role: "UI/UX Designer",
@@ -198,7 +198,7 @@ window.PORTFOLIO_DATA = {
       period: "2022 - 2023",
       summary:
         "Crafted intuitive user flows, interactive prototypes and responsive digital experience for client products.",
-      highlights: ["UX Flows", "Prototyping", "Visual Design"]
+      highlights: ["Website design", "Product research", "User flows", "Responsive layouts", "App design"]
     },
     {
       role: "Graphics Designer",
@@ -206,7 +206,7 @@ window.PORTFOLIO_DATA = {
       period: "2021 - 2022",
       summary:
         "Created visual storytelling assets, product graphics, and campaign systems for an enterprise AI company.",
-      highlights: ["Visual Systems", "AI Product Media", "Motion"]
+      highlights: ["3D model creation", "Image retouching", "UI design support", "AI model data feeding", "AI rendering outputs"]
     },
     {
       role: "Graphics Designer",
@@ -214,7 +214,7 @@ window.PORTFOLIO_DATA = {
       period: "2019 - 2020",
       summary:
         "Designed digital brand assets, web interfaces, and marketing visuals establishing a strong foundation in visual craft.",
-      highlights: ["Brand Visuals", "Web Graphics", "Typography"]
+      highlights: ["3D model creation", "Image retouching", "UI design support", "AI rendering outputs", "Wireframes & research tasks"]
     }
   ],
 
