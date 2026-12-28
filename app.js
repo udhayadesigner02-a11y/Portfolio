@@ -16,6 +16,8 @@
   const flagsLayer = document.getElementById("course-flags-layer");
 
   const golfBallBtn = document.getElementById("golf-ball-btn");
+  const mobilePrevBtn = document.getElementById("mobile-card-prev");
+  const mobileNextBtn = document.getElementById("mobile-card-next");
   const golfCanvas = document.getElementById("golf-3d-canvas");
   const confettiCanvas = document.getElementById("confetti-canvas");
 
@@ -37,6 +39,8 @@
   const mobileLayout = window.matchMedia("(max-width: 820px)");
   let mobileStops = [];
   let mobileSnapLayer = null;
+  let mobileStepTarget = null;
+  let mobileStepUntil = 0;
 
   let targetScroll = 0;
   let currentScroll = 0;
@@ -501,6 +505,10 @@
       if (mobileSnapLayer) mobileSnapLayer.remove();
       mobileSnapLayer = null;
       mobileStops = [];
+      mobileStepTarget = null;
+      golfBallBtn.classList.remove("mobile-ball-unavailable");
+      golfBallBtn.setAttribute("aria-label", "Strike 3D golf ball to advance to next section");
+      golfBallBtn.title = "Click to advance along the course";
       return;
     }
 
@@ -528,6 +536,9 @@
       marker.style.top = `${stop}px`;
     });
     document.documentElement.classList.add("mobile-card-snap");
+    golfBallBtn.setAttribute("aria-label", "Tap golf ball to go to the next card");
+    golfBallBtn.title = "Tap for next card";
+    mobileStepTarget = null;
 
     // Also use the centered heading stops for the existing section navigation.
     cardEntries.forEach((entry) => {
@@ -541,10 +552,19 @@
   function stepMobileCard(direction) {
     if (!mobileLayout.matches || !mobileStops.length) return false;
     const position = window.scrollY || window.pageYOffset;
-    const next = direction > 0
-      ? mobileStops.find(stop => stop > position + 8)
-      : [...mobileStops].reverse().find(stop => stop < position - 8);
-    if (next !== undefined) jumpTo(next);
+    // Prevent repeated taps during a single transition from skipping a card.
+    if (mobileStepTarget !== null && performance.now() < mobileStepUntil &&
+        (Math.abs(position - mobileStepTarget) > 8 || Math.abs(currentScroll - mobileStepTarget) > 8)) {
+      return true;
+    }
+    const nearestIndex = mobileStops.reduce((best, stop, index) =>
+      Math.abs(stop - position) < Math.abs(mobileStops[best] - position) ? index : best, 0);
+    const next = mobileStops[nearestIndex + direction];
+    if (next !== undefined) {
+      mobileStepTarget = next;
+      mobileStepUntil = performance.now() + 1800;
+      jumpTo(next);
+    }
     return true;
   }
 
@@ -798,6 +818,22 @@
       renderer.render(scene, camera);
     }
 
+    // Track the actual projected ball center on mobile, not the desktop hitbox height.
+    if (mobileLayout.matches) {
+      const first = mobileStops[0] ?? 0;
+      const last = mobileStops[mobileStops.length - 1] ?? 0;
+      if (mobilePrevBtn) mobilePrevBtn.disabled = !mobileStops.length || targetScroll <= first + 8;
+      if (mobileNextBtn) mobileNextBtn.disabled = !mobileStops.length || targetScroll >= last - 8;
+      const canTapBall = threeReady && ballOpacity3D > 0.2 && targetScroll < last - 8;
+      golfBallBtn.classList.toggle("mobile-ball-unavailable", !canTapBall);
+      if (canTapBall) {
+        const projected = ballGroup.position.clone().project(camera);
+        const x = golfCanvas.offsetLeft + (projected.x + 1) * golfCanvas.clientWidth / 2;
+        const y = golfCanvas.offsetTop + (1 - projected.y) * golfCanvas.clientHeight / 2;
+        golfBallBtn.style.transform = `translate3d(${x - 32}px, ${y - 32}px, 0)`;
+      }
+    }
+
     // Sequential Rise Card Animation One by One (After ball centers in, NOT at starting point)
     const revealOffset = Math.min(window.innerWidth * 0.2, 260);
     cardEntries.forEach((entry) => {
@@ -825,6 +861,9 @@
   function jumpTo(y) {
     window.scrollTo({ top: y, behavior: "smooth" });
   }
+
+  if (mobilePrevBtn) mobilePrevBtn.addEventListener("click", () => stepMobileCard(-1));
+  if (mobileNextBtn) mobileNextBtn.addEventListener("click", () => stepMobileCard(1));
 
   golfBallBtn.addEventListener("click", () => {
     if (stepMobileCard(1)) return;

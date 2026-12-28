@@ -1413,3 +1413,69 @@ body {
     .skill-chip { padding: 5px 9px; }
   }
 }
+
+
+/* Touch-friendly card controls, hidden on desktop. */
+.mobile-card-controls {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .mobile-card-controls {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 36;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .mobile-card-control {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(12, 20, 16, 0.88);
+    color: #ffffff;
+    font-family: var(--font-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .mobile-card-control span {
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .mobile-card-control:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .mobile-card-control:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  .ball-hit-target {
+    top: 0;
+    bottom: auto;
+    touch-action: manipulation;
+  }
+
+  .ball-hit-target.mobile-ball-unavailable {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
