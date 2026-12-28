@@ -363,35 +363,39 @@ body {
    SKILLS CARDS (PAGES 2–5: PASTEL GLOW, 20px PADDING)
    ========================================================= */
 .skills-card {
+  --skill-glow: 193, 235, 211;
+  --skill-haze: 227, 247, 237;
   padding: 20px;
   height: 368px;
-  border: 1px solid rgba(17, 17, 17, 0.36);
+  border: 1px solid rgba(35, 38, 52, 0.09);
   background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse at 100% 100%, #ffffff 0%, rgba(255, 255, 255, 0.88) 11%, transparent 47%),
+    radial-gradient(ellipse at 56% 90%, rgba(var(--skill-glow), 0.78) 0%, rgba(var(--skill-glow), 0.38) 36%, transparent 71%),
+    radial-gradient(ellipse at 94% 52%, rgba(var(--skill-haze), 0.95) 0%, transparent 65%),
+    linear-gradient(155deg, #ffffff 0%, #ffffff 28%, rgba(var(--skill-haze), 0.45) 78%, #ffffff 100%);
+  box-shadow: 0 2px 5px rgba(30, 35, 55, 0.05), 0 12px 28px rgba(30, 35, 55, 0.06);
   justify-content: flex-start;
 }
 
 .skills-card--green {
-  background:
-    radial-gradient(125% 110% at 88% 35%, #d6ffd6 0%, rgba(214, 255, 214, 0.72) 42%, rgba(246, 255, 246, 0.94) 82%),
-    radial-gradient(95% 95% at 15% 100%, #e1ffe2 0%, #f9fff9 70%);
+  --skill-glow: 193, 235, 211;
+  --skill-haze: 227, 247, 237;
 }
 
 .skills-card--blue {
-  background:
-    radial-gradient(125% 110% at 86% 32%, #c5efff 0%, rgba(197, 239, 255, 0.72) 44%, rgba(243, 252, 255, 0.95) 84%),
-    radial-gradient(95% 95% at 18% 95%, #d6f4ff 0%, #f8fdff 70%);
+  --skill-glow: 190, 222, 250;
+  --skill-haze: 230, 241, 255;
 }
 
 .skills-card--purple {
-  background:
-    radial-gradient(125% 110% at 84% 38%, #dfd2ff 0%, rgba(223, 210, 255, 0.74) 44%, rgba(247, 244, 255, 0.95) 84%),
-    radial-gradient(95% 95% at 16% 100%, #e9dfff 0%, #faf8ff 72%);
+  --skill-glow: 211, 199, 252;
+  --skill-haze: 241, 230, 251;
 }
 
 .skills-card--amber {
-  background:
-    radial-gradient(125% 110% at 85% 36%, #fce9bb 0%, rgba(252, 233, 187, 0.74) 44%, rgba(255, 252, 243, 0.95) 84%),
-    radial-gradient(95% 95% at 18% 95%, #fdf1d1 0%, #fffdf8 72%);
+  --skill-glow: 250, 224, 187;
+  --skill-haze: 255, 243, 225;
 }
 
 .card-kicker-stack {
