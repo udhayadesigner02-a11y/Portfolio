@@ -214,7 +214,7 @@ window.PORTFOLIO_DATA = {
       period: "2019 - 2020",
       summary:
         "Designed digital brand assets, web interfaces, and marketing visuals establishing a strong foundation in visual craft.",
-      highlights: ["3D model creation", "Image retouching", "UI design support", "AI rendering outputs", "Wireframes & research tasks"]
+      highlights: ["Image retouching", "Background editing", "Model compositions", "Poster design", "Visual cleanup & polishing"]
     }
   ],
 
